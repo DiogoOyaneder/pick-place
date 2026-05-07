@@ -165,9 +165,16 @@ armMotors[3].setPosition(0)
 armMotors[2].setPosition(-0.3)
 robot.step(200 * timestep)
 
-armMotors[1].setPosition(-1.0)
-robot.step(200 * timestep)
+#malha fechada
+armMotors[1].setPosition(-1)
 
+angulo = 1
+
+while robot.step(timestep) != -1:
+   
+    if abs(armPositionSensors[1].getValue() - 0) < angulo:
+        break
+#####
 armMotors[3].setPosition(-1.0)
 robot.step(200 * timestep)
 
